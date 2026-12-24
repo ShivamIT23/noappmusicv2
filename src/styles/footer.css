@@ -65,9 +65,9 @@
 }
 .player-title {
   font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 400;
-  line-height: 1.05;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--text-primary);
   max-width: 210px;
   white-space: nowrap;
@@ -281,8 +281,8 @@
   position: fixed;
   inset: 0;
   z-index: 850;
-  background: #0c0c0c;
-  color: #f2f1ed;
+  background: #0c0d10;
+  color: #f7f8fa;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -417,20 +417,26 @@
   height: 52px;
 }
 
-/* Editorial Footer */
+/* Clean Minimal Footer */
 .div-footer {
   position: relative;
   z-index: 1;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 40px 36px 32px;
+  padding: 36px 36px 30px;
   border-top: 1px solid var(--rule);
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(110px, 1fr));
-  gap: 24px;
-  margin-bottom: 28px;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(120px, 1fr));
+  gap: 28px;
+  margin-bottom: 24px;
+}
+.footer-brand-note {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 300px;
 }
 .footer-col {
   display: flex;
@@ -522,23 +528,21 @@
 }
 
 @media (max-width: 1080px) {
-  .local-hero-card {
+  .local-hero-card,
+  .product-showcase,
+  .mixes-split,
+  .story-reviews-split {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 24px;
+    gap: 28px;
   }
-  .local-hero-right,
-  .local-hero-stats {
-    align-items: flex-start;
-  }
-  .local-mini-stat {
-    max-width: 280px;
-  }
-  .format-chips {
-    justify-content: flex-start;
+  .steps-grid,
+  .home-pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
   .footer-grid {
-    grid-template-columns: repeat(3, minmax(120px, 1fr));
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
   }
   .track-table-head,
   .track-row {
@@ -700,12 +704,13 @@
     font-size: 10px;
     letter-spacing: 0.55px;
   }
+  .local-hero-card h1,
   .local-hero-card h2 {
     font-family: var(--font-display);
-    font-size: clamp(34px, 9.6vw, 44px);
-    letter-spacing: -0.4px;
-    line-height: 1.06;
-    margin-bottom: 12px;
+    font-size: clamp(36px, 9.8vw, 48px);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 14px;
   }
   .local-hero-card p {
     font-size: 13.5px;

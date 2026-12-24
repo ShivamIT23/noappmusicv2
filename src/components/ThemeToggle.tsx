@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { flushSync } from 'react-dom';
 import LightModeRoundedIcon from '@mui/icons-material/LightModeRounded';
 import DarkModeRoundedIcon from '@mui/icons-material/DarkModeRounded';
 
@@ -26,67 +25,12 @@ const ThemeContext = React.createContext<ThemeContextType | undefined>(undefined
 const STORAGE_KEY = 'theme';
 const APP_STATE_KEY = 'noappmusic_state_v1';
 
-export const VIEW_TRANSITION_INK_STYLES = `
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-old(root) {
-  z-index: 1;
-}
-::view-transition-new(root) {
-  z-index: 999;
-  -webkit-mask-image: url('/ink.png');
-  mask-image: url('/ink.png');
-  -webkit-mask-size: 2500% 100%;
-  mask-size: 2500% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  animation: ink-reveal 0.85s steps(24) forwards;
-}
-@keyframes ink-reveal {
-  0% {
-    -webkit-mask-position: 0% 0%;
-    mask-position: 0% 0%;
-  }
-  100% {
-    -webkit-mask-position: 100% 0%;
-    mask-position: 100% 0%;
-  }
-}
-@media (max-width: 820px) {
-  ::view-transition-new(root) {
-    -webkit-mask-image: none;
-    mask-image: none;
-    animation: slide-left-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-}
-@keyframes slide-left-reveal {
-  0% {
-    clip-path: inset(0 0 0 100%);
-  }
-  100% {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(root) {
-    animation: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-    clip-path: none;
-  }
-}
-`;
+export const VIEW_TRANSITION_INK_STYLES = ``;
 
 export function ThemeScript() {
   const scriptContent = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="dark"&&t!=="light"){try{var s=JSON.parse(localStorage.getItem("${APP_STATE_KEY}")||"{}");if(s&&(s.theme==="dark"||s.theme==="light"))t=s.theme;}catch(e){}}var d=window.matchMedia("(prefers-color-scheme: dark)").matches;var theme=t==="dark"||t==="light"?t:(d?"dark":"light");var r=document.documentElement;if(theme==="dark"){r.classList.add("dark");r.removeAttribute("data-theme");}else{r.classList.remove("dark");r.setAttribute("data-theme","light");}}catch(e){}})()`;
   return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: scriptContent }} />
-      <style dangerouslySetInnerHTML={{ __html: VIEW_TRANSITION_INK_STYLES }} />
-    </>
+    <script dangerouslySetInnerHTML={{ __html: scriptContent }} />
   );
 }
 
@@ -101,7 +45,7 @@ function syncDomTheme(nextTheme: Theme, persist = true) {
   }
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', nextTheme === 'light' ? '#f5f4f0' : '#0c0c0c');
+  if (meta) meta.setAttribute('content', nextTheme === 'light' ? '#ffffff' : '#0c0d10');
 
   if (persist) {
     try {
@@ -134,25 +78,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const setThemeWithTransition = React.useCallback(
     (nextTheme: Theme) => {
       if (nextTheme === theme) return;
-
-      const doc = document as Document & {
-        startViewTransition?: (cb: () => void) => unknown;
-      };
-
-      if (
-        typeof document === 'undefined' ||
-        typeof doc.startViewTransition !== 'function' ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        applyTheme(nextTheme);
-        return;
-      }
-
-      doc.startViewTransition(() => {
-        flushSync(() => {
-          applyTheme(nextTheme);
-        });
-      });
+      applyTheme(nextTheme);
     },
     [theme, applyTheme]
   );
@@ -225,7 +151,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         mounted
       }}
     >
-      <style dangerouslySetInnerHTML={{ __html: VIEW_TRANSITION_INK_STYLES }} />
       {children}
     </ThemeContext.Provider>
   );
@@ -291,13 +216,13 @@ export function ThemeToggle({
         <LightModeRoundedIcon
           id="themeSunIcon"
           sx={{ fontSize: 18 }}
-          className="shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover/button:rotate-45"
+          className="shrink-0"
         />
       ) : (
         <DarkModeRoundedIcon
           id="themeMoonIcon"
           sx={{ fontSize: 18 }}
-          className="shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover/button:-rotate-12"
+          className="shrink-0"
         />
       )}
       {showLabel && (

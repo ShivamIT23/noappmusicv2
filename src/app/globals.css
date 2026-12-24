@@ -6,66 +6,7 @@
 @import "../styles/body.css" layer(components);
 @import "../styles/footer.css" layer(components);
 
-/* View Transitions API - Ink Bleed / Fluid Theme Toggle */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 999;
-  -webkit-mask-image: url('/ink.png');
-  mask-image: url('/ink.png');
-  -webkit-mask-size: 2500% 100%;
-  mask-size: 2500% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  animation: ink-reveal 0.85s steps(24) forwards;
-}
-
-@keyframes ink-reveal {
-  0% {
-    -webkit-mask-position: 0% 0%;
-    mask-position: 0% 0%;
-  }
-  100% {
-    -webkit-mask-position: 100% 0%;
-    mask-position: 100% 0%;
-  }
-}
-
-@media (max-width: 820px) {
-  ::view-transition-new(root) {
-    -webkit-mask-image: none;
-    mask-image: none;
-    animation: slide-left-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-}
-
-@keyframes slide-left-reveal {
-  0% {
-    clip-path: inset(0 0 0 100%);
-  }
-  100% {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(root) {
-    animation: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-    clip-path: none;
-  }
-}
-
-/* OverlayScrollbars — Minimal Editorial Handle Styling */
+/* OverlayScrollbars — Minimal Handle Styling */
 .os-scrollbar {
   --os-size: 9px;
   --os-padding-perpendicular: 2px;
@@ -104,8 +45,8 @@
     background: var(--bg-black);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -114,7 +55,6 @@
     color: inherit;
   }
 
-  /* Subtle hairline fix for crisp dark/light contrast */
   html {
     background: var(--bg-black);
   }
@@ -137,18 +77,5 @@
 
   img {
     display: block;
-  }
-
-  /* Tactile 0.02 inward press bounce on buttons (uses `scale` so existing transforms stay intact) */
-  button:not(:disabled) {
-    transition: scale 140ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  button:not(:disabled):active {
-    scale: 0.98;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    button:not(:disabled):active {
-      scale: 1;
-    }
   }
 }

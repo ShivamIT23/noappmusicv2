@@ -9,7 +9,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
-import ExtensionRoundedIcon from '@mui/icons-material/ExtensionRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import CloudAccountControls from '@/components/CloudAccountControls';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -179,44 +178,27 @@ export default function ExtensionPageClient() {
       </header>
 
       <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 }, px: { xs: 2.5, md: 4 } }}>
-        {/* Editorial Hero */}
+        {/* Hero — No tiny label above headline, no italics, one main button */}
         <Box sx={{ borderBottom: '1px solid var(--rule-strong)', pb: 5, mb: 5 }}>
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 2 }}>
-            <ExtensionRoundedIcon sx={{ fontSize: 17, color: 'var(--accent)' }} />
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: '0.9px',
-                textTransform: 'uppercase',
-                color: extVersion ? 'var(--accent)' : 'var(--text-secondary)'
-              }}
-            >
-              {extVersion ? `Installed · v${extVersion}` : 'Chrome · Edge · Brave (Manifest V3)'}
-            </span>
-          </Stack>
-
           <Typography
             variant="h1"
             sx={{
               fontFamily: 'var(--font-display)',
-              fontSize: { xs: 42, md: 68 },
-              fontWeight: 400,
+              fontSize: { xs: 40, md: 64 },
+              fontWeight: 700,
               lineHeight: 0.98,
-              letterSpacing: '-1.4px',
+              letterSpacing: '-0.04em',
               mb: 2
             }}
           >
-            NoAppMusic <em style={{ fontStyle: 'italic', color: 'var(--accent)' }}>Extension.</em>
+            Control music from any browser tab.
           </Typography>
 
-          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 620, lineHeight: 1.6, mb: 3.5 }}>
-            Keep playback within reach from any browser tab. Skip tracks, toggle shuffle &amp; repeat, adjust the 300%
-            volume amplifier, and pin an always-on-top mini player — completely local with zero tracking.
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 540, lineHeight: 1.55, mb: 3.5, fontSize: 17 }}>
+            Play, pause, skip, boost volume to 300%, or pin a mini window — local, zero tracking.
           </Typography>
 
-          <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', gap: 1.5 }}>
+          <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
             <a
               href="/noappmusic-extension.zip"
               download="noappmusic-extension.zip"
@@ -226,9 +208,6 @@ export default function ExtensionPageClient() {
               <DownloadRoundedIcon sx={{ fontSize: 18 }} />
               <span>Download Extension (.zip)</span>
             </a>
-            <Link href="/" className="btn-secondary" style={{ textDecoration: 'none' }}>
-              Open Player
-            </Link>
             {extVersion && (
               <span
                 style={{
@@ -238,13 +217,14 @@ export default function ExtensionPageClient() {
                   padding: '0 14px',
                   height: 42,
                   border: '1px solid var(--accent-border)',
+                  borderRadius: 6,
                   color: 'var(--accent)',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 11.5
+                  fontSize: 12
                 }}
               >
                 <CheckCircleRoundedIcon sx={{ fontSize: 16 }} />
-                Connected to this browser
+                Installed (v{extVersion})
               </span>
             )}
           </Stack>

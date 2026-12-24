@@ -412,7 +412,8 @@ export default function CloudAccountControls({ hidePricingLink = false }: { hide
         </>
       ) : (
         <Button
-          variant="contained"
+          variant="text"
+          color="inherit"
           size="small"
           onClick={() => {
             setAuthTab('login');
@@ -422,14 +423,16 @@ export default function CloudAccountControls({ hidePricingLink = false }: { hide
           }}
           sx={{
             height: 36,
-            px: 2.25,
+            px: 1.5,
             py: 0,
-            borderRadius: '2px',
-            fontSize: 12.5,
-            fontWeight: 700,
+            borderRadius: '6px',
+            fontSize: 13.5,
+            fontWeight: 500,
             lineHeight: 1,
+            color: 'text.secondary',
             whiteSpace: 'nowrap',
-            flexShrink: 0
+            flexShrink: 0,
+            '&:hover': { color: 'text.primary' }
           }}
         >
           Log in

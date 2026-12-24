@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 import Tooltip from '@mui/material/Tooltip';
 import FolderOpenRoundedIcon from '@mui/icons-material/FolderOpenRounded';
 import UploadFileRoundedIcon from '@mui/icons-material/UploadFileRounded';
@@ -127,7 +128,6 @@ export default function NoAppMusicClient({ serverMode }: NoAppMusicClientProps) 
             <button className="brand-btn" id="brandBtn" title="NoAppMusic Home" aria-label="NoAppMusic Home">
               <img src="/image/logo.svg" alt="NoAppMusic" className="brand-logo" />
               <span className="brand-name">NoAppMusic</span>
-              <span className="brand-tag">LOCAL</span>
             </button>
             <div className="history-nav" aria-hidden="true">
               <button className="circle-icon-btn" id="navBackBtn" aria-label="Go back" disabled>
@@ -139,7 +139,7 @@ export default function NoAppMusicClient({ serverMode }: NoAppMusicClientProps) 
             </div>
           </div>
 
-          {/* Swiss Indexed Editorial Navigation */}
+          {/* Simple 3-Link Menu */}
           <nav className="top-nav-pills" aria-label="Primary navigation">
             <button
               type="button"
@@ -147,8 +147,7 @@ export default function NoAppMusicClient({ serverMode }: NoAppMusicClientProps) 
               data-topnav="home"
               onClick={() => document.getElementById('homeNavBtn')?.click()}
             >
-              <span className="nav-idx">01</span>
-              <span>Home</span>
+              Player
             </button>
             <button
               type="button"
@@ -156,30 +155,11 @@ export default function NoAppMusicClient({ serverMode }: NoAppMusicClientProps) 
               data-topnav="local"
               onClick={() => (document.querySelector('.mobile-nav-btn[data-mnav="local"]') as HTMLElement | null)?.click()}
             >
-              <span className="nav-idx">02</span>
-              <span>Folders</span>
+              Folders
             </button>
-            <button
-              type="button"
-              className="top-nav-tab"
-              data-topnav="search"
-              onClick={() => {
-                (document.querySelector('.mobile-nav-btn[data-mnav="search"]') as HTMLElement | null)?.click();
-                setTimeout(() => document.getElementById('globalSearchInput')?.focus(), 80);
-              }}
-            >
-              <span className="nav-idx">03</span>
-              <span>Search</span>
-            </button>
-            <button
-              type="button"
-              className="top-nav-tab"
-              data-topnav="library"
-              onClick={() => (document.querySelector('.mobile-nav-btn[data-mnav="library"]') as HTMLElement | null)?.click()}
-            >
-              <span className="nav-idx">04</span>
-              <span>Library</span>
-            </button>
+            <Link href="/pricing" className="top-nav-tab">
+              Pricing
+            </Link>
           </nav>
 
           {/* Compact Search trigger/bar integrated neatly */}
@@ -207,10 +187,10 @@ export default function NoAppMusicClient({ serverMode }: NoAppMusicClientProps) 
               <span className="status-dot"></span>
               <span id="offlineStatusLabel">Local Ready</span>
             </button>
-            <Tooltip title="Open a music folder from your computer (works offline)" arrow>
+            <Tooltip title="Pick a music folder from your computer" arrow>
               <button className="pill-accent-btn" id="openFolderTopBtn">
                 <FolderOpenRoundedIcon sx={{ fontSize: 17 }} />
-                <span>Open Folder</span>
+                <span>Pick Folder</span>
               </button>
             </Tooltip>
             <button className="pill-ghost-btn sr-keep" id="uploadLocalTopBtn">
@@ -224,13 +204,13 @@ export default function NoAppMusicClient({ serverMode }: NoAppMusicClientProps) 
             <button className="icon-btn sr-keep" id="shortcutsTopBtn" aria-label="Keyboard shortcuts">
               <KeyboardRoundedIcon sx={{ fontSize: 20 }} />
             </button>
-            <CloudAccountControls />
+            <CloudAccountControls hidePricingLink />
             <ThemeToggle
               id="themeToggleBtn"
               className="icon-btn"
               style={{
                 border: '1px solid var(--rule-strong)',
-                borderRadius: '2px',
+                borderRadius: '6px',
                 color: 'var(--text-primary)'
               }}
             />
@@ -301,42 +281,26 @@ export default function NoAppMusicClient({ serverMode }: NoAppMusicClientProps) 
               <div className="footer-grid">
                 <div className="footer-col">
                   <h4>NoAppMusic</h4>
-                  <a className="footer-text" href="#about" data-footer-action="about">About us</a>
-                  <a className="footer-text" href="#local" data-footer-action="local">Local Folders</a>
-                  <a className="footer-text" href="#wrapped" data-footer-action="wrapped">Listening Stats</a>
-                  <a className="footer-text" href="#settings" data-footer-action="settings">Offline &amp; Settings</a>
+                  <p className="footer-brand-note">
+                    Play MP3, FLAC, and WAV folders straight in your browser. Offline, zero uploads.
+                  </p>
                 </div>
                 <div className="footer-col">
-                  <h4>Communities</h4>
-                  <a className="footer-text" href="#artists" data-footer-action="artists">For Artists</a>
-                  <a className="footer-text" href="https://github.com/ShivamIT23/Collab_Spotify_Project" target="_blank" rel="noopener noreferrer" data-footer-action="source">Source code</a>
-                  <a className="footer-text" href="https://github.com/ShivamIT23/Collab_Spotify_Project" target="_blank" rel="noopener noreferrer" data-footer-action="github">Git-Hub</a>
+                  <h4>Menu</h4>
+                  <a className="footer-text" href="#player" onClick={e => { e.preventDefault(); document.getElementById('homeNavBtn')?.click(); }}>Player</a>
+                  <a className="footer-text" href="#local" data-footer-action="local">Folders</a>
+                  <Link className="footer-text" href="/pricing">Pricing</Link>
                 </div>
                 <div className="footer-col">
-                  <h4>Features</h4>
-                  <a className="footer-text" href="#eq" data-footer-action="eq">5-Band Equalizer</a>
-                  <a className="footer-text" href="#visualizer" data-footer-action="visualizer">Audio Visualizer</a>
-                  <a className="footer-text" href="#local" data-footer-action="local">Local File Player</a>
-                </div>
-                <div className="footer-col">
-                  <h4>Shortcuts</h4>
-                  <a className="footer-text" href="#shortcuts" data-footer-action="shortcuts">Keyboard Guide</a>
-                  <a className="footer-text" href="#sleep" data-footer-action="sleep">Sleep Timer</a>
-                  <a className="footer-text" href="#export" data-footer-action="export">Export Library</a>
-                </div>
-                <div className="footer-col">
-                  <h4>OpnixLabs</h4>
-                  <a className="footer-text" href="https://opnixlabs.com" target="_blank" rel="noopener noreferrer">opnixlabs.com</a>
-                  <a className="footer-text" href="https://opnixlabs.in" target="_blank" rel="noopener noreferrer">opnixlabs.in</a>
-                  <a className="footer-text" href="https://shivam-gupta.in" target="_blank" rel="noopener noreferrer">shivam-gupta.in</a>
-                  <a className="footer-text" href="https://truehook.opnixlabs.com" target="_blank" rel="noopener noreferrer">truehook.opnixlabs.com</a>
+                  <h4>More</h4>
+                  <a className="footer-text" href="#eq" data-footer-action="eq">Equalizer</a>
+                  <Link className="footer-text" href="/extension">Extension</Link>
+                  <a className="footer-text" href="https://github.com/ShivamIT23/Collab_Spotify_Project" target="_blank" rel="noopener noreferrer" data-footer-action="github">GitHub</a>
                 </div>
               </div>
               <div className="footer-bottom">
                 <div className="footer-legal">
-                  <span>Made by <a className="footer-credit-link" href="https://shivam-gupta.in" target="_blank" rel="noopener noreferrer">Shivam Gupta</a> · <a className="footer-credit-link" href="https://opnixlabs.com" target="_blank" rel="noopener noreferrer">OpnixLabs</a></span>
-                  <span aria-hidden="true">•</span>
-                  <span>Built with Next.js, TypeScript, Tailwind CSS &amp; MUI</span>
+                  <span>Built by <a className="footer-credit-link" href="https://shivam-gupta.in" target="_blank" rel="noopener noreferrer">Shivam Gupta</a> · <a className="footer-credit-link" href="https://opnixlabs.com" target="_blank" rel="noopener noreferrer">OpnixLabs</a></span>
                 </div>
                 <div className="footer-year">© 2026 OpnixLabs</div>
               </div>

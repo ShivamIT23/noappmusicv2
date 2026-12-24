@@ -257,13 +257,21 @@ export default function PricingClient({
 
       <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
         {/* Hero */}
-        <Stack spacing={1.75} sx={{ alignItems: 'center', textAlign: 'center', mb: 6 }}>
-          <Typography variant="h3" sx={{ fontWeight: 900, letterSpacing: '-0.03em', fontSize: { xs: 32, md: 48 } }}>
-            Simple Monthly Pricing
+        <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', mb: 5 }}>
+          <Typography
+            variant="h1"
+            sx={{
+              fontFamily: 'var(--font-display)',
+              fontWeight: 700,
+              letterSpacing: '-0.04em',
+              fontSize: { xs: 38, md: 64 },
+              lineHeight: 0.98
+            }}
+          >
+            Pricing
           </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 600, lineHeight: 1.6 }}>
-            Playing local folders offline on <strong>noappmusic.online</strong> is free forever. Upgrade when you want
-            to sync playlists across devices and upload songs to your library.
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 500, lineHeight: 1.5, fontSize: 17 }}>
+            Local offline playback is free forever. Upgrade only for cloud playlist sync and song uploads.
           </Typography>
         </Stack>
 
@@ -276,7 +284,7 @@ export default function PricingClient({
                 sx={{ alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between' }}
               >
                 <Box>
-                  <Typography variant="overline" color="text.secondary" sx={{ fontWeight: 800 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
                     Active Plan
                   </Typography>
                   <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mt: 0.5 }}>
@@ -308,93 +316,103 @@ export default function PricingClient({
           </Card>
         )}
 
-        {/* 3 Plan Cards */}
+        {/* Varied Plan Layout (Popular Plan Anchored in Main Color #e84118) */}
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-            gap: 3,
+            gridTemplateColumns: { xs: '1fr', md: '0.92fr 1.16fr 0.92fr' },
+            gap: 2.5,
             alignItems: 'stretch'
           }}
         >
           {plans.map(plan => {
             const isActive = activePlanId === plan.id;
+            const isFeatured = plan.isPopular;
             return (
               <Card
                 key={plan.id}
-                elevation={plan.isPopular ? 8 : 1}
+                elevation={0}
                 sx={{
                   display: 'flex',
                   flexDirection: 'column',
-                  border: plan.isPopular ? '2px solid' : '1px solid',
-                  borderColor: plan.isPopular ? 'primary.main' : 'divider',
-                  transition: 'transform 180ms ease, box-shadow 180ms ease',
-                  '&:hover': {
-                    transform: 'translateY(-4px)'
-                  }
+                  borderRadius: '8px',
+                  bgcolor: isFeatured ? 'primary.main' : 'background.paper',
+                  color: isFeatured ? 'primary.contrastText' : 'text.primary',
+                  border: '1px solid',
+                  borderColor: isFeatured ? 'primary.main' : 'divider'
                 }}
               >
                 <CardContent sx={{ display: 'flex', flexDirection: 'column', flex: 1, p: 3.5 }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 900 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 700 }}>
                       {plan.name}
                     </Typography>
-                    {plan.isPopular && <Chip size="small" color="primary" label="Most Popular" />}
-                    {isActive && !plan.isPopular && (
-                      <Chip size="small" label="Current Plan" variant="outlined" color="primary" />
+                    {isActive && (
+                      <Chip
+                        size="small"
+                        label="Current"
+                        variant="outlined"
+                        sx={{
+                          color: isFeatured ? '#fff' : 'primary.main',
+                          borderColor: isFeatured ? 'rgba(255,255,255,0.6)' : 'primary.main'
+                        }}
+                      />
                     )}
                   </Stack>
 
                   <Stack direction="row" spacing={0.75} sx={{ alignItems: 'baseline', mb: 1.5 }}>
-                    <Typography variant="h3" sx={{ fontWeight: 900, letterSpacing: '-0.03em' }}>
+                    <Typography variant="h3" sx={{ fontWeight: 700, letterSpacing: '-0.03em', fontSize: 48 }}>
                       {formatPrice(plan.priceMonthlyCents, plan.currency)}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
-                      / month
+                    <Typography
+                      variant="body2"
+                      sx={{ fontWeight: 500, color: isFeatured ? 'rgba(255,255,255,0.85)' : 'text.secondary' }}
+                    >
+                      /mo
                     </Typography>
                   </Stack>
 
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5, minHeight: 42 }}>
+                  <Typography
+                    variant="body2"
+                    sx={{ mb: 2.5, minHeight: 40, color: isFeatured ? 'rgba(255,255,255,0.9)' : 'text.secondary' }}
+                  >
                     {plan.description}
                   </Typography>
 
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 1,
-                      px: 1.75,
-                      py: 1.1,
-                      mb: 2.5,
-                      borderRadius: 2.5,
-                      bgcolor: 'var(--accent-soft)'
-                    }}
-                  >
-                    <LibraryMusicRoundedIcon fontSize="small" color="primary" />
-                    <Typography variant="caption" sx={{ fontWeight: 800 }}>
-                      {getSongLimitLabel(plan)} •{' '}
-                      {plan.playlistLimit < 0 ? 'Unlimited' : plan.playlistLimit} Playlists
-                    </Typography>
-                  </Box>
+                  <Divider sx={{ mb: 2.5, borderColor: isFeatured ? 'rgba(255,255,255,0.22)' : 'divider' }} />
 
-                  <Divider sx={{ mb: 2.5 }} />
-
-                  <Stack spacing={1.5} sx={{ flex: 1, mb: 3.5 }}>
+                  <Stack spacing={1.25} sx={{ flex: 1, mb: 3.5 }}>
+                    <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+                      <LibraryMusicRoundedIcon sx={{ fontSize: 18, color: isFeatured ? '#fff' : 'primary.main' }} />
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                        {getSongLimitLabel(plan)} · {plan.playlistLimit < 0 ? 'Unlimited' : plan.playlistLimit} playlists
+                      </Typography>
+                    </Stack>
                     {plan.features.map(feat => (
                       <Stack key={feat} direction="row" spacing={1.25} sx={{ alignItems: 'flex-start' }}>
-                        <CheckCircleRoundedIcon color="primary" sx={{ fontSize: 19, mt: '1px', flexShrink: 0 }} />
+                        <CheckCircleRoundedIcon sx={{ fontSize: 18, mt: '1px', flexShrink: 0, color: isFeatured ? '#fff' : 'primary.main' }} />
                         <Typography variant="body2">{formatFeatureText(feat)}</Typography>
                       </Stack>
                     ))}
                   </Stack>
 
                   <Button
-                    variant={plan.isPopular || isActive ? 'contained' : 'outlined'}
+                    variant={isFeatured ? 'contained' : 'outlined'}
                     fullWidth
                     size="large"
                     disabled={isActive || loadingPlan === plan.id || !d1Configured}
                     onClick={() => void handleSubscribe(plan)}
-                    sx={{ py: 1.35 }}
+                    sx={{
+                      py: 1.35,
+                      borderRadius: '6px',
+                      ...(isFeatured
+                        ? {
+                            bgcolor: '#ffffff',
+                            color: '#111318',
+                            '&:hover': { bgcolor: '#f0f1f4' }
+                          }
+                        : {})
+                    }}
                   >
                     {loadingPlan === plan.id ? (
                       <CircularProgress size={20} color="inherit" />
@@ -403,7 +421,7 @@ export default function PricingClient({
                     ) : plan.priceMonthlyCents === 0 ? (
                       'Select Free'
                     ) : (
-                      `Subscribe — ${formatPrice(plan.priceMonthlyCents, plan.currency)}/mo`
+                      `Choose ${plan.name}`
                     )}
                   </Button>
                 </CardContent>

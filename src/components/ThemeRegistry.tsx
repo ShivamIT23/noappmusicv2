@@ -63,27 +63,27 @@ export default function ThemeRegistry({ children }: { children: ReactNode }) {
           contrastText
         },
         background: {
-          default: isLight ? '#f5f4f0' : '#0c0c0c',
-          paper: isLight ? '#ffffff' : '#141414'
+          default: isLight ? '#ffffff' : '#0c0d10',
+          paper: isLight ? '#f4f5f7' : '#14161b'
         },
         text: {
-          primary: isLight ? '#111111' : '#f2f1ed',
-          secondary: isLight ? '#5f5d57' : '#96938c'
+          primary: isLight ? '#111318' : '#f7f8fa',
+          secondary: isLight ? '#4c5361' : '#a0a6b3'
         },
-        divider: isLight ? 'rgba(17,17,17,0.12)' : 'rgba(242,241,237,0.12)'
+        divider: isLight ? 'rgba(17,19,24,0.12)' : 'rgba(247,248,250,0.12)'
       },
       shape: {
-        borderRadius: 4
+        borderRadius: 6
       },
       typography: {
         fontFamily:
-          "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-        h1: { fontFamily: "var(--font-instrument-serif), 'Instrument Serif', Georgia, serif" },
-        h2: { fontFamily: "var(--font-instrument-serif), 'Instrument Serif', Georgia, serif" },
-        h3: { fontFamily: "var(--font-instrument-serif), 'Instrument Serif', Georgia, serif" },
-        h4: { fontFamily: "var(--font-plus-jakarta-sans), sans-serif" },
-        h5: { fontFamily: "var(--font-plus-jakarta-sans), sans-serif" },
-        h6: { fontFamily: "var(--font-plus-jakarta-sans), sans-serif" },
+          "var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        h1: { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif", fontWeight: 700 },
+        h2: { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif", fontWeight: 700 },
+        h3: { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif", fontWeight: 700 },
+        h4: { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif", fontWeight: 700 },
+        h5: { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif", fontWeight: 700 },
+        h6: { fontFamily: "var(--font-space-grotesk), 'Space Grotesk', sans-serif", fontWeight: 600 },
         button: {
           textTransform: 'none',
           fontWeight: 600

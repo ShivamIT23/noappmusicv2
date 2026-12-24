@@ -255,9 +255,9 @@ export default function ExtensionControls() {
     const liveAccent = rootStyle.getPropertyValue('--accent').trim() || (isLight ? '#e84118' : '#ff7a59');
     const liveAccentInk = rootStyle.getPropertyValue('--accent-ink').trim() || (isLight ? '#ffffff' : '#0c0c0c');
 
-    d.documentElement.style.setProperty('--pip-bg', isLight ? '#f5f4f0' : '#0c0c0c');
-    d.documentElement.style.setProperty('--pip-ink', isLight ? '#111111' : '#f2f1ed');
-    d.documentElement.style.setProperty('--pip-muted', isLight ? '#5e5c56' : '#98958d');
+    d.documentElement.style.setProperty('--pip-bg', isLight ? '#ffffff' : '#0c0d10');
+    d.documentElement.style.setProperty('--pip-ink', isLight ? '#111318' : '#f7f8fa');
+    d.documentElement.style.setProperty('--pip-muted', isLight ? '#4c5361' : '#a0a6b3');
     d.documentElement.style.setProperty('--pip-rule', isLight ? 'rgba(17,17,17,0.13)' : 'rgba(242,241,237,0.13)');
     d.documentElement.style.setProperty('--pip-rule-strong', isLight ? 'rgba(17,17,17,0.28)' : 'rgba(242,241,237,0.28)');
     d.documentElement.style.setProperty('--pip-accent', liveAccent);
@@ -329,8 +329,8 @@ export default function ExtensionControls() {
           html, body {
             width: 100%;
             height: 100%;
-            background: var(--pip-bg, #0c0c0c);
-            color: var(--pip-ink, #f2f1ed);
+            background: var(--pip-bg, #0c0d10);
+            color: var(--pip-ink, #f7f8fa);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             overflow: hidden;
             user-select: none;
@@ -682,90 +682,47 @@ export default function ExtensionControls() {
 
   return (
     <>
-      {/* Download Prompt Modal Card */}
+      {/* Compact Extension Corner Notice */}
       {showPrompt && (
         <div
           role="region"
           aria-label="Download NoAppMusic browser extension"
           style={{
             position: 'fixed',
-            right: 20,
-            bottom: 94,
+            right: 16,
+            bottom: 88,
             zIndex: 620,
-            width: 'min(346px, calc(100vw - 32px))',
+            width: 'auto',
+            maxWidth: 'calc(100vw - 32px)',
             background: 'var(--bg-elevated)',
             border: '1px solid var(--rule-strong)',
-            boxShadow: 'var(--shadow-lg)',
-            padding: '16px',
+            borderRadius: 6,
+            padding: '8px 10px 8px 12px',
             display: 'flex',
-            flexDirection: 'column',
+            alignItems: 'center',
             gap: 10
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-            <div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent)', letterSpacing: '0.7px', textTransform: 'uppercase', marginBottom: 4 }}>
-                Browser Extension
-              </div>
-              <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--text-primary)' }}>
-                Want the mini-player extension?
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setCollapsedToOrb(true)}
-              title="Minimize to border button"
-              aria-label="Minimize extension prompt"
-              className="icon-btn btn-xs"
-            >
-              <CloseRoundedIcon sx={{ fontSize: 16 }} />
-            </button>
-          </div>
-
-          <p style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.45, margin: 0 }}>
-            Control play, next, previous, volume boost (300%), and minimal settings from any browser tab — with an always-on-top mini window.
-          </p>
-
-          {showGuide && (
-            <div style={{ borderTop: '1px solid var(--rule)', paddingTop: 8, fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              1. Unzip <code>noappmusic-extension.zip</code><br />
-              2. Open <code>chrome://extensions</code> → Developer mode<br />
-              3. Click <strong>Load unpacked</strong> &amp; pick the folder
-            </div>
-          )}
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 2 }}>
-            <a
-              href="/noappmusic-extension.zip"
-              download="noappmusic-extension.zip"
-              className="btn-primary"
-              style={{ height: 34, padding: '0 14px', fontSize: 12, textDecoration: 'none', gap: 6 }}
-            >
-              <DownloadRoundedIcon sx={{ fontSize: 15 }} />
-              <span>Download .zip</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => setShowGuide(g => !g)}
-              className="outline-pill-btn"
-              style={{ height: 34, padding: '0 10px', fontSize: 10.5 }}
-            >
-              {showGuide ? 'Hide steps' : 'How to install'}
-            </button>
-            <Link
-              href="/extension"
-              style={{ fontSize: 11, color: 'var(--text-primary)', textDecoration: 'underline' }}
-            >
-              Details
-            </Link>
-            <button
-              type="button"
-              onClick={() => exec('dismissExtPrompt')}
-              style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 'auto', textDecoration: 'underline' }}
-            >
-              Don&apos;t ask
-            </button>
-          </div>
+          <span style={{ fontSize: 12.5, color: 'var(--text-primary)', fontWeight: 500, whiteSpace: 'nowrap' }}>
+            Browser mini-player
+          </span>
+          <a
+            href="/noappmusic-extension.zip"
+            download="noappmusic-extension.zip"
+            style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 2, whiteSpace: 'nowrap' }}
+          >
+            Get zip
+          </a>
+          <button
+            type="button"
+            onClick={() => exec('dismissExtPrompt')}
+            title="Dismiss"
+            aria-label="Dismiss extension notice"
+            className="icon-btn btn-xs"
+            style={{ width: 22, height: 22 }}
+          >
+            <CloseRoundedIcon sx={{ fontSize: 14 }} />
+          </button>
         </div>
       )}
 

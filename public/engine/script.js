@@ -343,7 +343,7 @@
   // Paired accent palette: rich tones on Light paper, lighter high-contrast shades in Dark mode
   const ACCENT_PAIRS = [
     { name: 'Vermilion', light: '#e84118', dark: '#ff7a59' },
-    { name: 'Ink / Chalk', light: '#111111', dark: '#f2f1ed' },
+    { name: 'Ink / White', light: '#111318', dark: '#f7f8fa' },
     { name: 'Cobalt', light: '#0055ff', dark: '#60a5fa' },
     { name: 'Teal', light: '#0f766e', dark: '#2dd4bf' },
     { name: 'Amber', light: '#b45309', dark: '#fbbf24' },
@@ -398,7 +398,7 @@
   function updateThemeUI() {
     const isLight = state.theme === 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isLight ? '#f5f4f0' : '#0c0c0c');
+    if (meta) meta.setAttribute('content', isLight ? '#ffffff' : '#0c0d10');
   }
   function applyTheme(theme) {
     state.theme = theme === 'light' ? 'light' : 'dark';
@@ -1240,83 +1240,38 @@
     const localCatCover = DATA.CATEGORIES.find(c => c.id === 'Local').cover;
     const pills = `
       <div class="home-top-pills">
-        <button class="filter-pill ${runtime.homeFilter === 'all' ? 'active' : ''}" data-home-filter="all">Local &amp; Offline</button>
+        <button class="filter-pill ${runtime.homeFilter === 'all' ? 'active' : ''}" data-home-filter="all">Overview</button>
         <button class="filter-pill ${runtime.homeFilter === 'folders' ? 'active' : ''}" data-home-filter="folders">Folders (${localFolders.length})</button>
-        <button class="filter-pill ${runtime.homeFilter === 'local' ? 'active' : ''}" data-home-filter="local">All Songs (${localTracks.length})</button>
-        <button class="filter-pill ${runtime.homeFilter === 'online' ? 'active' : ''}" data-home-filter="online">Online Discovery</button>
-        <button class="filter-pill" data-open-type="wrapped" data-open-id="wrapped">Your Stats</button>
+        <button class="filter-pill ${runtime.homeFilter === 'local' ? 'active' : ''}" data-home-filter="local">Songs (${localTracks.length})</button>
+        <button class="filter-pill ${runtime.homeFilter === 'online' ? 'active' : ''}" data-home-filter="online">Discover</button>
       </div>
     `;
 
-    const modeBadge = runtime.serverMode
-      ? '<span class="local-hero-eyebrow">Direct Disk Streaming • Zero Upload</span>'
-      : (!runtime.isOnline
-        ? '<span class="local-hero-eyebrow offline">Offline Mode Active</span>'
-        : (runtime.swState === 'ready'
-          ? '<span class="local-hero-eyebrow">Offline Ready • Works Without Internet</span>'
-          : '<span class="local-hero-eyebrow">100% Local • Zero Uploads</span>'));
-
+    // Hero: NO tiny label above headline, NO italics, HUGE headline saying what we do,
+    // ONE line explaining how it works, ONE button saying what happens, ONE big photo, NO fake stats.
     const heroHtml = `
       <section class="local-hero-card">
         <div class="local-hero-left">
-          <div class="local-hero-badge-row">
-            ${modeBadge}
-          </div>
-          <h2>Play your music.<br><em>Without the noise.</em></h2>
-          <p>${runtime.serverMode
-            ? 'Stream songs directly from your computer with instant seeking, equalizer, and lyrics — nothing is ever uploaded.'
-            : 'Pick a folder or drop audio files anywhere on this window. Works offline right in your browser.'
-          }</p>
+          <h1>Play music straight from your folders.</h1>
+          <p>Open a folder of MP3, FLAC, or WAV files and press play in your browser — offline, no uploads.</p>
           <div class="local-hero-actions">
-            <button class="btn-primary" id="localOpenFolderBtn">${localFolders.length ? '+ Open Another Folder' : 'Open Music Folder'}</button>
-            <button class="btn-secondary" id="localViewUploadBtn">+ Add Audio Files</button>
-            ${localTracks.length
-              ? `<button class="outline-pill-btn" data-quick-play-type="local" data-quick-play-id="local">Play All Local (${localTracks.length})</button>`
-              : ''
-            }
-            ${runtime.serverMode
-              ? `<button class="outline-pill-btn" id="localBrowsePathBtn">Browse Path…</button>`
-              : ''
-            }
+            <button class="btn-primary" id="localOpenFolderBtn">Pick a Music Folder</button>
           </div>
         </div>
-        <div class="local-hero-right">
-          <div class="local-hero-stats">
-            <div class="local-mini-stat">
-              <strong>${localFolders.length}</strong>
-              <span>Folder${localFolders.length === 1 ? '' : 's'}</span>
-            </div>
-            <div class="local-mini-stat">
-              <strong>${localTracks.length}</strong>
-              <span>Local Song${localTracks.length === 1 ? '' : 's'}</span>
-            </div>
-          </div>
-          <div class="format-chips" aria-label="Supported audio formats">
-            <span class="format-chip">MP3</span>
-            <span class="format-chip">FLAC</span>
-            <span class="format-chip">WAV</span>
-            <span class="format-chip">M4A</span>
-            <span class="format-chip">OGG</span>
-            <span class="format-chip">AAC</span>
-            <span class="format-chip">OPUS</span>
-          </div>
+        <div class="local-hero-photo-wrap">
+          <img src="/image/hero-listening.jpg" alt="Studio headphones and laptop on a minimal desk with red-orange audio cable" class="local-hero-photo" />
         </div>
       </section>
     `;
 
-    // Quick Access Grid prioritizes Local Files, Liked Songs, Connected Folders, then built-in mixes
-    const quickItems = [
-      { type: 'local', id: 'local', title: localTracks.length ? `Local Files (${localTracks.length})` : 'Local Folders', cover: localCatCover, color: '#15803d' },
-      { type: 'liked', id: 'liked', title: 'Liked Songs', cover: DATA.LIKED_COVER, color: '#450af5' },
-      ...localFolders.slice(0, 4).map(f => ({ type: 'folder', id: f.id, title: f.name, cover: f.cover || localCatCover, color: '#15803d' }))
-    ];
-    if (quickItems.length < 6) {
-      const fillCount = 6 - quickItems.length;
-      state.playlists.slice(0, fillCount).forEach(p => {
-        quickItems.push({ type: 'playlist', id: p.id, title: p.name, cover: p.cover, color: p.color });
-      });
-    }
-    const quickHtml = `
+    // Quick Access Grid — only shown when the user actually has folders or tracks loaded
+    const hasLocal = localFolders.length > 0 || localTracks.length > 0;
+    const quickItems = hasLocal ? [
+      { type: 'local', id: 'local', title: localTracks.length ? `Local Songs (${localTracks.length})` : 'Local Folders', cover: localCatCover, color: '#e84118' },
+      { type: 'liked', id: 'liked', title: 'Liked Songs', cover: DATA.LIKED_COVER, color: '#e84118' },
+      ...localFolders.slice(0, 4).map(f => ({ type: 'folder', id: f.id, title: f.name, cover: f.cover || localCatCover, color: '#e84118' }))
+    ] : [];
+    const quickHtml = quickItems.length ? `
       <div class="quick-grid">
         ${quickItems.map(q => `
           <div class="quick-card" data-open-type="${esc(q.type)}" data-open-id="${esc(q.id)}" data-hover-color="${esc(q.color)}">
@@ -1326,15 +1281,15 @@
           </div>
         `).join('')}
       </div>
-    `;
+    ` : '';
 
     let bodyHtml = '';
     if (runtime.homeFilter === 'folders') {
       bodyHtml = localFolders.length ? `
         <section class="section-block">
           <div class="section-head">
-            <h2>Connected Local Folders (${localFolders.length})</h2>
-            <button data-nav-view="local">Manage hub</button>
+            <h2>Your Folders (${localFolders.length})</h2>
+            <button data-nav-view="local">Manage</button>
           </div>
           <div class="folder-grid">
             ${localFolders.map(f => renderFolderCardHtml(f, null)).join('')}
@@ -1343,11 +1298,10 @@
       ` : `
         <div class="local-dropzone">
           <div class="local-dropzone-icon">${ICONS.folder}</div>
-          <h3>No music folders added yet</h3>
-          <p>Choose your Music or Downloads folder to scan subfolders automatically and play offline with zero uploads.</p>
+          <h3>No folders added yet</h3>
+          <p>Pick a folder to scan audio files and play offline.</p>
           <div class="local-dropzone-actions">
-            <button class="btn-primary" id="localDropzoneFolderBtn">Open Music Folder</button>
-            <button class="btn-secondary" id="localDropzoneFilesBtn">Add Audio Files</button>
+            <button class="btn-primary" id="localDropzoneFolderBtn">Pick a Music Folder</button>
           </div>
         </div>
       `;
@@ -1355,19 +1309,18 @@
       bodyHtml = localTracks.length ? `
         <section class="section-block">
           <div class="section-head">
-            <h2>All Local Songs (${localTracks.length})</h2>
-            <button data-nav-view="local">Browse by folder</button>
+            <h2>Your Songs (${localTracks.length})</h2>
+            <button data-nav-view="local">Browse folders</button>
           </div>
           ${renderTrackTable(localTracks.map(t => t.id), { contextName: 'Local Files', showPlays: false })}
         </section>
       ` : `
         <div class="local-dropzone">
           <div class="local-dropzone-icon">${ICONS.folder}</div>
-          <h3>Your local song library is empty</h3>
-          <p>Add a folder or drag &amp; drop MP3, FLAC, WAV, M4A, OGG, AAC or OPUS files directly into NoAppMusic.</p>
+          <h3>No local songs yet</h3>
+          <p>Pick a folder or drop MP3, FLAC, WAV, M4A, or OGG files here.</p>
           <div class="local-dropzone-actions">
-            <button class="btn-primary" id="localDropzoneFolderBtn">Open Music Folder</button>
-            <button class="btn-secondary" id="localDropzoneFilesBtn">Add Audio Files</button>
+            <button class="btn-primary" id="localDropzoneFolderBtn">Pick a Music Folder</button>
           </div>
         </div>
       `;
@@ -1376,10 +1329,10 @@
         bodyHtml = `
           <div class="offline-notice-card">
             <div>
-              <strong>You're currently offline</strong>
-              <span>Online discovery pauses automatically without internet. Your local folders and built-in offline mixes continue playing normally.</span>
+              <strong>Offline</strong>
+              <span>Your local folders still play normally.</span>
             </div>
-            <button class="btn-primary" data-home-filter="all">Go to Local Library</button>
+            <button class="btn-primary" data-home-filter="all">Back to Player</button>
           </div>
         `;
       } else {
@@ -1387,7 +1340,7 @@
         bodyHtml = `
           <section class="section-block">
             <div class="section-head">
-              <h2>${onlineTracks.length ? 'Optional Online Discovery (Audius)' : (runtime.onlineTrendingState === 'loading' ? 'Loading Online Tracks…' : 'Online Discovery (Audius)')}</h2>
+              <h2>${onlineTracks.length ? 'Online Tracks (Audius)' : (runtime.onlineTrendingState === 'loading' ? 'Loading…' : 'Online Tracks')}</h2>
               <button id="refreshTrendingBtn">${runtime.onlineTrendingState === 'loading' ? 'Loading…' : 'Refresh'}</button>
             </div>
             ${onlineTracks.length ? `
@@ -1397,15 +1350,15 @@
                   id: t.id,
                   cover: t.cover,
                   title: t.title,
-                  sub: `${trackArtistName(t)}${t.plays ? ` • ${formatCount(t.plays)} plays` : ''} • Free Stream`,
+                  sub: trackArtistName(t),
                   color: t.color
                 })).join('')}
               </div>
             ` : `
               <div class="empty-state">
-                <h3>${runtime.onlineTrendingState === 'loading' ? 'Fetching tracks from Audius…' : 'Online tracks unavailable right now'}</h3>
-                <p>NoAppMusic works 100% offline with your local folders.</p>
-                <button class="outline-pill-btn" id="refreshTrendingBtn">Try Again</button>
+                <h3>${runtime.onlineTrendingState === 'loading' ? 'Loading tracks…' : 'Unavailable right now'}</h3>
+                <p>Local playback works offline.</p>
+                <button class="outline-pill-btn" id="refreshTrendingBtn">Retry</button>
               </div>
             `}
           </section>
@@ -1415,8 +1368,8 @@
       const foldersHtml = localFolders.length ? `
         <section class="section-block">
           <div class="section-head">
-            <h2>Your Local Folders (${localFolders.length})</h2>
-            <button data-nav-view="local">Open Local Hub</button>
+            <h2>Your Folders (${localFolders.length})</h2>
+            <button data-nav-view="local">Manage</button>
           </div>
           <div class="folder-grid">
             ${localFolders.slice(0, 6).map(f => renderFolderCardHtml(f, null)).join('')}
@@ -1427,71 +1380,212 @@
       const localSongsHtml = localTracks.length ? `
         <section class="section-block">
           <div class="section-head">
-            <h2>From Your Local Folders</h2>
+            <h2>Recently Added Songs</h2>
             <button data-home-filter="local">Show all (${localTracks.length})</button>
           </div>
-          <div class="card-grid">
-            ${localTracks.slice(0, 6).map(t => renderMediaCard({
-              type: 'track', id: t.id, cover: t.cover, title: t.title, sub: `${trackArtistName(t)}${t.ext ? ` • ${t.ext}` : ''}`, color: t.color || '#15803d'
-            })).join('')}
-          </div>
+          ${renderTrackTable(localTracks.slice(0, 6).map(t => t.id), { contextName: 'Local Files', showPlays: false })}
         </section>
       ` : '';
 
       const madeForYou = state.playlists.filter(p => p.id !== 'pl-pods');
-      const recentTracks = state.recentTrackIds.map(getTrack).filter(Boolean).slice(0, 6);
-      const onlineDiscoveryHtml = (runtime.isOnline && onlineTrendingTracks.length) ? `
+      const featuredMix = madeForYou[0];
+      const otherMixes = madeForYou.slice(1, 6);
+
+      // Broken-up mixes section: 1 large featured mix + compact list rows (NOT matching card grid!)
+      const mixesHtml = featuredMix ? `
         <section class="section-block">
           <div class="section-head">
-            <h2>Optional Online Discovery (Audius)</h2>
-            <button data-home-filter="online">Explore</button>
+            <h2>Built-in Mixes</h2>
+            <button data-nav-view="library">All mixes</button>
           </div>
-          <div class="card-grid">
-            ${onlineTrendingTracks.slice(0, 6).map(t => renderMediaCard({
-              type: 'track',
-              id: t.id,
-              cover: t.cover,
-              title: t.title,
-              sub: `${trackArtistName(t)}${t.plays ? ` • ${formatCount(t.plays)} plays` : ''} • Online`,
-              color: t.color
-            })).join('')}
+          <div class="mixes-split">
+            <div class="mix-featured" data-open-type="playlist" data-open-id="${esc(featuredMix.id)}">
+              <img src="${esc(featuredMix.cover)}" alt="${esc(featuredMix.name)}">
+              <h3>${esc(featuredMix.name)}</h3>
+              <p>${esc(featuredMix.description || `${featuredMix.trackIds.length} songs`)}</p>
+            </div>
+            <div class="mix-list">
+              ${otherMixes.map(p => `
+                <div class="mix-list-row" data-open-type="playlist" data-open-id="${esc(p.id)}">
+                  <img src="${esc(p.cover)}" alt="${esc(p.name)}">
+                  <div class="mix-list-meta">
+                    <strong>${esc(p.name)}</strong>
+                    <span>${esc(p.description || `${p.trackIds.length} songs`)}</span>
+                  </div>
+                  <button class="quick-play-fab" data-quick-play-type="playlist" data-quick-play-id="${esc(p.id)}" aria-label="Play ${esc(p.name)}">${ICONS.play}</button>
+                </div>
+              `).join('')}
+            </div>
           </div>
         </section>
       ` : '';
 
+      const showcaseHtml = `
+        <section class="product-showcase">
+          <img src="/image/product-in-use.jpg" alt="Listener wearing headphones using NoAppMusic on a laptop" class="product-showcase-img" />
+          <div class="product-showcase-copy">
+            <h2>Built for music you already own.</h2>
+            <p>Play straight from your hard drive with a 5-band equalizer, synced lyrics, playlists, and zero account wall.</p>
+            <div class="format-chips" aria-label="Supported audio formats">
+              <span class="format-chip">MP3</span>
+              <span class="format-chip">FLAC</span>
+              <span class="format-chip">WAV</span>
+              <span class="format-chip">M4A</span>
+              <span class="format-chip">OGG</span>
+              <span class="format-chip">AAC</span>
+              <span class="format-chip">OPUS</span>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const stepsHtml = `
+        <section class="steps-section">
+          <div class="section-head">
+            <h2>How it works</h2>
+          </div>
+          <div class="steps-grid">
+            <div class="step-item">
+              <img src="/image/step-folder.jpg" alt="Selecting a local music folder on a laptop" />
+              <div class="step-item-head"><span class="step-num">1</span><h3>Pick a folder</h3></div>
+              <p>Choose Music or Downloads from your computer.</p>
+            </div>
+            <div class="step-item">
+              <img src="/image/step-play.jpg" alt="Audio waveform and equalizer playing in the browser" />
+              <div class="step-item-head"><span class="step-num">2</span><h3>Press play</h3></div>
+              <p>Listen with equalizer, lyrics, and playlists.</p>
+            </div>
+            <div class="step-item">
+              <img src="/image/step-offline.jpg" alt="Laptop and headphones on a train table for offline listening" />
+              <div class="step-item-head"><span class="step-num">3</span><h3>Keep listening offline</h3></div>
+              <p>Your files stay on your device. No internet needed.</p>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const pricingHtml = `
+        <section class="home-pricing-section" id="pricing">
+          <div class="section-head">
+            <h2>Pricing</h2>
+            <a href="/pricing" style="font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text-secondary)">Full details</a>
+          </div>
+          <div class="home-pricing-grid">
+            <div class="home-plan-row">
+              <div>
+                <div class="home-plan-name">Free</div>
+                <div class="home-plan-price-row">
+                  <span class="home-plan-price">$0</span>
+                  <span class="home-plan-period">/mo</span>
+                </div>
+                <p>Local offline playback forever.</p>
+                <ul class="home-plan-list">
+                  <li>Unlimited local folders</li>
+                  <li>5 synced playlists</li>
+                  <li>Up to 20 cloud songs</li>
+                </ul>
+              </div>
+              <a href="/pricing" class="home-plan-cta">See Free</a>
+            </div>
+
+            <div class="home-plan-row featured">
+              <div>
+                <div class="home-plan-name">Plus</div>
+                <div class="home-plan-price-row">
+                  <span class="home-plan-price">$4.99</span>
+                  <span class="home-plan-period">/mo</span>
+                </div>
+                <p>Sync playlists and back up favorites across devices.</p>
+                <ul class="home-plan-list">
+                  <li>Unlimited synced playlists</li>
+                  <li>100 cloud song uploads</li>
+                  <li>JSON &amp; M3U export</li>
+                </ul>
+              </div>
+              <a href="/pricing" class="home-plan-cta">Choose Plus</a>
+            </div>
+
+            <div class="home-plan-row">
+              <div>
+                <div class="home-plan-name">Pro</div>
+                <div class="home-plan-price-row">
+                  <span class="home-plan-price">$9.99</span>
+                  <span class="home-plan-period">/mo</span>
+                </div>
+                <p>Built for large lossless FLAC &amp; WAV libraries.</p>
+                <ul class="home-plan-list">
+                  <li>200 cloud song uploads</li>
+                  <li>Lossless FLAC &amp; WAV backup</li>
+                  <li>Priority streaming</li>
+                </ul>
+              </div>
+              <a href="/pricing" class="home-plan-cta">Choose Pro</a>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const storyAndReviewsHtml = `
+        <section class="story-reviews-split">
+          <div class="story-block">
+            <h2>Why I built NoAppMusic</h2>
+            <p>I wanted to open a folder of MP3, FLAC, and WAV files in a browser and press play — without uploading my music, installing a desktop app, or creating an account first.</p>
+            <p>So I built NoAppMusic with Next.js and the Web Audio API. Local playback stays free and offline, and the code is public on GitHub.</p>
+            <div class="story-sig">
+              — <a href="https://shivam-gupta.in" target="_blank" rel="noopener noreferrer">Shivam Gupta</a>, <a href="https://opnixlabs.com" target="_blank" rel="noopener noreferrer">OpnixLabs</a>
+            </div>
+          </div>
+          <div class="reviews-block">
+            <h2>Reviews</h2>
+            <p>We do not publish made-up quotes. Using NoAppMusic? Share your real review or report an issue directly on GitHub.</p>
+            <a class="reviews-link" href="https://github.com/ShivamIT23/Collab_Spotify_Project/issues" target="_blank" rel="noopener noreferrer">Leave a review on GitHub →</a>
+          </div>
+        </section>
+      `;
+
+      const faqHtml = `
+        <section class="faq-section">
+          <div class="section-head">
+            <h2>Questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does NoAppMusic upload my files?</summary>
+              <p>No. Local folders play directly in your browser with zero uploads. Cloud upload is optional and only happens if you choose a cloud plan and upload a track yourself.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need an account?</summary>
+              <p>No. Open the site, pick a folder, and play right away.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does it work offline?</summary>
+              <p>Yes. After the first load, the app shell is cached so you can play local music folders without internet.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Which formats work?</summary>
+              <p>MP3, FLAC, WAV, M4A, OGG, AAC, OPUS, WebM audio, and WMA (depending on browser codec support).</p>
+            </details>
+          </div>
+        </section>
+      `;
+
       bodyHtml = `
         ${foldersHtml}
         ${localSongsHtml}
-
-        ${recentTracks.length ? `
-          <section class="section-block">
-            <div class="section-head"><h2>Recently Played</h2></div>
-            <div class="card-grid">
-              ${recentTracks.map(t => renderMediaCard({
-                type: 'track', id: t.id, cover: t.cover, title: t.title, sub: trackArtistName(t), color: t.color
-              })).join('')}
-            </div>
-          </section>
-        ` : ''}
-
-        <section class="section-block">
-          <div class="section-head"><h2>Built-in Offline Mixes</h2><button data-nav-view="library">Show all</button></div>
-          <div class="card-grid">
-            ${madeForYou.map(p => renderMediaCard({
-              type: 'playlist', id: p.id, cover: p.cover, title: p.name, sub: p.description || `${p.trackIds.length} songs`, color: p.color
-            })).join('')}
-          </div>
-        </section>
-
-        ${onlineDiscoveryHtml}
+        ${showcaseHtml}
+        ${stepsHtml}
+        ${mixesHtml}
+        ${pricingHtml}
+        ${storyAndReviewsHtml}
+        ${faqHtml}
       `;
     }
 
-    mainContent.innerHTML = `<div class="home-header-row"><h1 class="greeting-heading">${esc(getGreeting())}</h1>${pills}</div>${heroHtml}${quickHtml}${bodyHtml}`;
+    mainContent.innerHTML = `<div class="home-header-row"><span class="greeting-heading">NoAppMusic</span>${pills}</div>${heroHtml}${quickHtml}${bodyHtml}`;
   }
 
   function renderSearchView() {
-    setAmbient('#1d4ed8');
+    setAmbient('#e84118');
     const q = runtime.searchQuery.trim().toLowerCase();
 
     const providerBar = runtime.isOnline ? `

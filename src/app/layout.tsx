@@ -1,23 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import ThemeRegistry from '@/components/ThemeRegistry';
 import { ThemeProvider, ThemeScript } from '@/components/ThemeToggle';
 import OverlayScrollbarInit from '@/components/OverlayScrollbarInit';
 import './globals.css';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-plus-jakarta-sans',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
   display: 'swap'
 });
 
-const instrumentSerif = Instrument_Serif({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400'],
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
+  weight: ['500', '600', '700'],
+  variable: '--font-space-grotesk',
   display: 'swap'
 });
 
@@ -33,7 +32,7 @@ const SITE_URL = 'https://noappmusic.online';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0c0c0c'
+  themeColor: '#0c0d10'
 };
 
 export const metadata: Metadata = {
@@ -186,9 +185,8 @@ const JSON_LD = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/ink.png" as="image" type="image/png" />
         <link rel="me" href="https://shivam-gupta.in" />
         <link rel="me" href="https://opnixlabs.com" />
         <link rel="me" href="https://opnixlabs.in" />

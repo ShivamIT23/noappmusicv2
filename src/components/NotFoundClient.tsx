@@ -57,19 +57,6 @@ export default function NotFoundClient() {
     if (prefersReduced || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.nf-reveal',
-        { y: 18, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        }
-      );
-
       spinTweenRef.current = gsap.to(vinylRef.current, {
         rotation: 360,
         duration: 9,
@@ -124,28 +111,28 @@ export default function NotFoundClient() {
     <div ref={rootRef} className="nf-root" data-os-scroll>
       <style>{`
         .nf-root {
-          --nf-bg: #121116;
-          --nf-surface: #18171d;
-          --nf-surface-alt: #1c1b22;
-          --nf-art-bg: #23212c;
-          --nf-text: #f5f4f8;
-          --nf-text-nav: #c8c5d4;
-          --nf-text-sub: #9c99a8;
-          --nf-text-hint: #7c7988;
-          --nf-accent: #bda5ff;
-          --nf-accent-hover: #cbb8ff;
-          --nf-accent-ink: #14121b;
-          --nf-border: rgba(255, 255, 255, 0.08);
-          --nf-border-strong: rgba(255, 255, 255, 0.14);
-          --nf-track-bg: rgba(255, 255, 255, 0.14);
-          --nf-vinyl-body: #1b1a22;
-          --nf-vinyl-rim: #3c3a46;
-          --nf-vinyl-groove-a: #32303c;
-          --nf-vinyl-groove-b: #383644;
+          --nf-bg: #0c0d10;
+          --nf-surface: #14161b;
+          --nf-surface-alt: #1c1f26;
+          --nf-art-bg: #1c1f26;
+          --nf-text: #f7f8fa;
+          --nf-text-nav: #a0a6b3;
+          --nf-text-sub: #a0a6b3;
+          --nf-text-hint: #707787;
+          --nf-accent: #e84118;
+          --nf-accent-hover: #d13610;
+          --nf-accent-ink: #ffffff;
+          --nf-border: rgba(247, 248, 250, 0.12);
+          --nf-border-strong: rgba(247, 248, 250, 0.24);
+          --nf-track-bg: rgba(247, 248, 250, 0.14);
+          --nf-vinyl-body: #14161b;
+          --nf-vinyl-rim: #3b404c;
+          --nf-vinyl-groove-a: #282c36;
+          --nf-vinyl-groove-b: #303541;
           --nf-vinyl-sheen: rgba(255, 255, 255, 0.08);
-          --nf-arm: #c7c4d3;
-          --nf-bar-top: rgba(189, 165, 255, 0.55);
-          --nf-bar-bot: rgba(189, 165, 255, 0.14);
+          --nf-arm: #a0a6b3;
+          --nf-bar-top: rgba(232, 65, 24, 0.65);
+          --nf-bar-bot: rgba(232, 65, 24, 0.14);
           --nf-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
 
           position: relative;
@@ -156,33 +143,33 @@ export default function NotFoundClient() {
           color: var(--nf-text);
           display: flex;
           flex-direction: column;
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         :root[data-theme="light"] .nf-root {
-          --nf-bg: #f6f4fb;
-          --nf-surface: #ffffff;
-          --nf-surface-alt: #efebf8;
-          --nf-art-bg: #ebe5f9;
-          --nf-text: #15121f;
-          --nf-text-nav: #4b4661;
-          --nf-text-sub: #625d78;
-          --nf-text-hint: #7a748f;
-          --nf-accent: #6d4aff;
-          --nf-accent-hover: #5b37f0;
+          --nf-bg: #ffffff;
+          --nf-surface: #f4f5f7;
+          --nf-surface-alt: #ebedf1;
+          --nf-art-bg: #ebedf1;
+          --nf-text: #111318;
+          --nf-text-nav: #4c5361;
+          --nf-text-sub: #4c5361;
+          --nf-text-hint: #737a8a;
+          --nf-accent: #e84118;
+          --nf-accent-hover: #d13610;
           --nf-accent-ink: #ffffff;
-          --nf-border: rgba(21, 18, 31, 0.1);
-          --nf-border-strong: rgba(21, 18, 31, 0.16);
-          --nf-track-bg: rgba(21, 18, 31, 0.12);
-          --nf-vinyl-body: #1f1c2b;
-          --nf-vinyl-rim: #4b4661;
-          --nf-vinyl-groove-a: #343047;
-          --nf-vinyl-groove-b: #3e3954;
+          --nf-border: rgba(17, 19, 24, 0.11);
+          --nf-border-strong: rgba(17, 19, 24, 0.24);
+          --nf-track-bg: rgba(17, 19, 24, 0.12);
+          --nf-vinyl-body: #14161b;
+          --nf-vinyl-rim: #4c5361;
+          --nf-vinyl-groove-a: #2d313b;
+          --nf-vinyl-groove-b: #383d49;
           --nf-vinyl-sheen: rgba(255, 255, 255, 0.12);
-          --nf-arm: #5c5675;
-          --nf-bar-top: rgba(109, 74, 255, 0.48);
-          --nf-bar-bot: rgba(109, 74, 255, 0.12);
-          --nf-shadow: 0 18px 42px rgba(21, 18, 31, 0.14);
+          --nf-arm: #4c5361;
+          --nf-bar-top: rgba(232, 65, 24, 0.58);
+          --nf-bar-bot: rgba(232, 65, 24, 0.14);
+          --nf-shadow: 0 18px 42px rgba(17, 19, 24, 0.14);
         }
 
         .nf-header {
@@ -347,10 +334,11 @@ export default function NotFoundClient() {
         }
 
         .nf-title {
+          font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
           font-size: clamp(32px, 4.4vw, 48px);
-          font-weight: 800;
-          letter-spacing: -1px;
-          line-height: 1.12;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          line-height: 1.08;
           margin: 0 0 14px;
           color: var(--nf-text);
         }
@@ -569,8 +557,8 @@ export default function NotFoundClient() {
 
         <div className="nf-header-right">
           <nav className="nf-nav-desktop" aria-label="404 navigation">
-            <Link href="/" className="nf-nav-link">Explore</Link>
-            <Link href="/" className="nf-nav-link">My Library</Link>
+            <Link href="/" className="nf-nav-link">Player</Link>
+            <Link href="/" className="nf-nav-link">Folders</Link>
             <Link href="/pricing" className="nf-nav-link">Pricing</Link>
           </nav>
 
@@ -593,8 +581,8 @@ export default function NotFoundClient() {
 
         {menuOpen && (
           <div className="nf-mobile-drawer" role="menu">
-            <Link href="/" onClick={() => setMenuOpen(false)}>Explore</Link>
-            <Link href="/" onClick={() => setMenuOpen(false)}>My Library</Link>
+            <Link href="/" onClick={() => setMenuOpen(false)}>Player</Link>
+            <Link href="/" onClick={() => setMenuOpen(false)}>Folders</Link>
             <Link href="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
           </div>
         )}
